@@ -10,13 +10,16 @@ This is a second source for Phase 1. The Paris replay was accessible without a s
 
 ## Matching and evidence
 
-The manifest uses the 8,349-second Internet Archive derivative named `Weightlifting - Men's 102kg.ia.mp4`. Offsets are approximate, in seconds from the start of that specific file. Attempts were matched by athlete, lift, number, and weight. Two-second frame samples were used to bracket setup, the lift, and termination. Slow-motion replay shots were skipped when setting offsets.
+The manifest uses the 8,349-second Internet Archive derivative named `Weightlifting - Men's 102kg.ia.mp4`. Offsets are measured in seconds from the start of that file. Attempts were matched by athlete, lift, number, and weight. A second pass sampled frames every half second around each lift and every fifth of a second around the verdict overlay at the end. The endpoints are approximate and the intervals exclude slow-motion replays.
 
-- Bar return was visible in sampled frames for 24 attempts and uncertain for eight. Broadcast cuts and tight crops limited the view at some releases.
-- Jang Yeonhak's 211 kg and Liu Huanhua's 228 kg clean and jerks are completed-looking official no lifts. These observations describe what can be seen and do not assign a rule violation.
+- All 32 intervals show the bar returning to the platform or floor. The closer pass resolved eight uncertain returns. Two clips cut from a hand close-up to the platform during the initial pull. Those cuts limit assessment of movement off the floor.
+- Jang Yeonhak's 211 kg and Liu Huanhua's 228 kg clean and jerks both reached an overhead hold and received an official no lift. The footage observations do not establish the specific rule involved.
 - Mora Romero's second snatch illustrates why the final IWF result is the label source. The broadcast shows split lights and a jury review, while the IWF lists 166 kg as a good lift.
-- The green down lamp and the red and white verdict graphics serve different purposes. The down lamp appears even on some misses. Preserve signal evidence where needed and screen for verdict cues in graphics, scoreboards, and audio before training.
+- Several referee overlays appeared less than two seconds after the retained interval. The revised endpoints retain the bar return and exclude observed overlays for the current attempt. The green down lamp is a separate cue and also appears on some misses. Prior attempt results and arena scoreboards can remain visible.
+- An automated English speech screen flagged commentary around the outcome of Jang's 173 kg and Karapetyan's 180 kg snatches. Speech recognition can miss or mishear commentary. Treat the broadcast soundtrack as a potential source of label leakage even when the screen finds no phrase.
 
-The current pass documents visible evidence. Continuous-motion and audio checks, exact clip endpoints, and independent judgeability ratings are pending. A blank `judgeable` field means the clip has no independent rating. Footage reuse is unverified. The manifest contains source URLs and metadata.
+The sample meets the initial target of 30–50 matched attempts. This was a footage review using sampled frames and the official results. It did not measure agreement with an independent referee reviewing clips without the verdicts. The `judgeable` field remains blank pending that review.
+
+The archive item lists no footage license. The Manama replay provider's terms describe personal viewing and restrict redistribution. Reuse permission remains unverified for both sources. The manifests contain source links and metadata. [Paris archive metadata](https://archive.org/metadata/weightlifting-paris-olympics-2024) · [Weightlifting House terms](https://weightliftinghouse.tv/terms)
 
 [Paris attempt manifest](paris-2024-m102a.csv)
