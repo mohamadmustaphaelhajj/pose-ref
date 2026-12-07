@@ -23,3 +23,9 @@ python scripts/import_manama.py /path/to/results.html /path/to/fresh-manifest.cs
 The [referee review protocol](referee-review.md) describes how to prepare and rate the 32 Paris clips.
 
 [Sources for expanding the dataset](source-expansion.md) lists a reusable source of Olympic verdicts and a separate clean-and-jerk video dataset.
+
+## Phase 2 candidates
+
+[Paris candidates](paris-2024-candidates.csv) extends the IWF manifests to all 10 Paris divisions. The [Olympic verdict index](olympic-verdict-index.csv) is a separate lookup for finding candidate attempts. Follow the [Phase 2 dataset workflow](phase-2.md) for coverage reports, source attribution, and evaluation splits.
+
+The [Rio women’s 48 kg manifest](rio-2016-w48a.csv) adds a second replay meet. See the [Rio source audit](rio-source-audit.md) for the exact replay file and matching notes.
