@@ -11,3 +11,7 @@ Attempt labels come from the official results. Video observations are recorded s
 See the [Manama 2024 source audit](data/source-audit.md) and its [candidate attempt manifest](data/manama-2024-m61a.csv).
 
 The [Paris 2024 footage audit](data/paris-source-audit.md) adds 32 matched attempts across both lifts.
+
+## Phase 2 — Dataset and evaluation
+
+The [dataset workflow](data/phase-2.md) covers the expanded Paris results, Olympic verdict index, manifest validation, and evaluation splits by meet and athlete.
