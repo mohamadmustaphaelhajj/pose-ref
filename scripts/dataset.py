@@ -3,6 +3,8 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+import hashlib
+import json
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urlparse
@@ -20,6 +22,11 @@ SPLIT_FIELDS = (
 
 def attempt_key(row):
     return tuple(row[field] for field in KEY_FIELDS)
+
+
+def clip_id(row):
+    key = json.dumps(attempt_key(row), ensure_ascii=True, separators=(",", ":"))
+    return hashlib.sha256(key.encode("ascii")).hexdigest()[:20]
 
 
 def valid_url(value):
@@ -126,6 +133,10 @@ def split_attempts(rows, validation_meets, test_meets):
         "validation": [row for row in usable if row["meet"] in validation_meets],
         "train": [row for row in usable if row["meet"] not in validation_meets | test_meets],
     }
+    return keep_disjoint_athletes(cohorts)
+
+
+def keep_disjoint_athletes(cohorts):
     retained = []
     prior_athletes = set()
     excluded = Counter()
@@ -150,6 +161,35 @@ def write_split(rows, path, validation_meets, test_meets):
         report([row for row in assigned if row["split"] == split])
 
 
+def pilot_split(rows, train_meet, test_meet):
+    if train_meet == test_meet:
+        raise ValueError("Training and test meets must be distinct")
+    matched = [
+        row for row in rows
+        if row["video_status"] == "matched" and row["footage_reuse"] != "training_disallowed"
+    ]
+    # Reserve the entire test cohort before excluding any overlapping train athletes.
+    cohorts = {
+        "test": [row for row in matched if row["meet"] == test_meet],
+        "train": [row for row in matched if row["meet"] == train_meet],
+    }
+    assigned, excluded = keep_disjoint_athletes(cohorts)
+    return [{**row, "clip_id": clip_id(row)} for row in assigned], excluded
+
+
+def write_pilot_split(rows, path, train_meet, test_meet):
+    assigned, excluded = pilot_split(rows, train_meet, test_meet)
+    fields = ("clip_id", *SPLIT_FIELDS, "footage_reuse", "verdict_cues", "failure_observation")
+    with path.open("x", encoding="utf-8", newline="") as output:
+        writer = csv.DictWriter(output, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(assigned)
+    for split in ("train", "test"):
+        cohort = [row for row in assigned if row["split"] == split]
+        print(f"\n{split} ({excluded[split]} attempts excluded for athlete overlap)")
+        report(cohort)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="command", required=True)
@@ -160,11 +200,18 @@ def main():
     split.add_argument("--validation-meet", action="append", required=True)
     split.add_argument("--test-meet", action="append", required=True)
     split.add_argument("--output", type=Path, required=True)
+    pilot = subcommands.add_parser("pilot-split", help="Freeze a two-meet pilot, including unverified footage")
+    pilot.add_argument("manifest", type=Path, nargs="+")
+    pilot.add_argument("--train-meet", required=True)
+    pilot.add_argument("--test-meet", required=True)
+    pilot.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
         rows = read_manifests(args.manifest)
         if args.command == "report":
             report(rows)
+        elif args.command == "pilot-split":
+            write_pilot_split(rows, args.output, args.train_meet, args.test_meet)
         else:
             write_split(rows, args.output, set(args.validation_meet), set(args.test_meet))
     except (ValueError, OSError) as exc:

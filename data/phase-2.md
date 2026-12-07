@@ -22,11 +22,11 @@ python scripts/dataset.py report data/manama-2024-m61a.csv data/paris-2024-*.csv
 
 Use the official manifest for clip matching. For each verified interval, record the replay URL, offsets, visibility notes, and `video_status=matched`. When a source has documented permission for the intended model use, record `footage_reuse=training_allowed` and add a `training_permission_ref` column with the license or permission record. A pending or unverified entry remains available for discovery. Keep the scoreboard, referee decision lights, and commentary out of model inputs. Check camera cuts and preserve the down signal when it provides evidence about the lift.
 
-The [draft footage request](footage-permission-request.md) identifies an IOC contact route and the proposed usage to clear before using the Olympic broadcasts for modeling.
+The [draft footage request](footage-permission-request.md) describes the IOC contact route and the proposed uses for a future rights enquiry.
 
 ## Freeze an evaluation split
 
-Choose distinct validation and test meets when enough cleared clips are available. Use canonical athlete IDs across all meets, including aliases or country changes. The IWF manifests use IWF athlete IDs. The workbook index can contribute clips after matching to those identities.
+For a three-way benchmark, choose distinct validation and test meets when enough cleared clips are available. Use canonical athlete IDs across all meets, including aliases or country changes. The IWF manifests use IWF athlete IDs. The workbook index can contribute clips after matching to those identities.
 
 ```sh
 python scripts/dataset.py split data/manama-2024-m61a.csv data/paris-2024-*.csv data/rio-2016-w48a.csv \
@@ -47,4 +47,37 @@ Save the IWF event HTML, Internet Archive metadata JSON, and Abe workbook using 
 python scripts/import_paris.py /path/to/paris.html /path/to/archive.json /path/to/new-paris.csv \
   --pilot data/paris-2024-m102a.csv data/paris-2024-w59a.csv
 python scripts/import_olympic_verdicts.py /path/to/source.xlsx /path/to/new-index.csv
+```
+
+## Frozen two-meet pilot
+
+[Version 1](pilot-split-v1.csv) assigns all 48 matched Paris attempts to training and all 52 matched Rio attempts to test. The IWF athlete IDs do not overlap. This pilot uses the matched recordings with their footage status recorded as `unverified`. Use Paris alone for model development. Fix model and abstention settings before scoring Rio. If tuning is needed, group any internal Paris validation by athlete and refit on the full Paris cohort after choosing settings.
+
+| Split | Snatch good / no lift | Clean and jerk good / no lift | Total |
+| --- | ---: | ---: | ---: |
+| Paris train | 13 / 13 | 10 / 12 | 48 |
+| Rio test | 13 / 8 | 14 / 17 | 52 |
+
+Rebuild the identical split from the committed manifests.
+
+```sh
+python scripts/dataset.py pilot-split data/paris-2024-*.csv data/rio-2016-w48a.csv \
+  --train-meet "Paris 2024 Olympic Games" --test-meet "Rio 2016 Olympic Games" \
+  --output /path/to/pilot-split-v1.csv
+```
+
+Generate local clips outside the public repository. The extractor checks the supplied local replay files against the audit fingerprints. Use `--paris-women` with the exact file or replace that argument with `--fetch-paris-women` to read the five intervals from the indexed replay. Output paths follow `train/<clip_id>.mp4` and `test/<clip_id>.mp4` in the chosen directory. The command requires Python 3.11 or newer and FFmpeg with libx264.
+
+```sh
+python scripts/prepare_pilot_clips.py data/pilot-split-v1.csv /path/to/local-pilot-clips \
+  --paris-men /path/to/paris102.mp4 --paris-women /path/to/paris59.mp4 \
+  --rio /path/to/rio48.mp4
+```
+
+The export removes audio and masks the main lower-third graphic in each broadcast. Arena scoreboards and other graphics can still reveal results. The clips need an additional review for those cues before judging accuracy is interpreted. Rio uses one women's division and Paris is mostly one men's division. The test measures transfer to this one meet and division.
+
+Score a CSV with columns `clip_id,predicted_verdict` for all 52 Rio test clips. Valid predictions are `good_lift`, `no_lift`, and `needs_review`. Results include coverage, accuracy with and without abstentions in the denominator, false passes among no lifts, and false rejects among good lifts. The completed-looking breakdown uses only the examples flagged in the source notes.
+
+```sh
+python scripts/score_pilot.py data/pilot-split-v1.csv /path/to/rio-predictions.csv
 ```
