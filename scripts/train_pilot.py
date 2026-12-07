@@ -69,11 +69,12 @@ class PoseCNN:
     learning_rate = 0.001
     batch_size = 8
 
-    def __init__(self, weights):
+    def __init__(self, weights, *, require_in_frame=False):
         import mediapipe as mp
         from mediapipe.tasks.python import BaseOptions, vision
 
         self.mp = mp
+        self.require_in_frame = require_in_frame
         self.landmarker = vision.PoseLandmarker
         self.options = vision.PoseLandmarkerOptions(
             base_options=BaseOptions(model_asset_path=str(weights)),
@@ -113,6 +114,9 @@ class PoseCNN:
         shoulders = points[:, [1, 2], :2].mean(axis=1)
         torso = np.linalg.norm(shoulders - hips, axis=1)
         valid = (points[:, [1, 2, 7, 8], 2] >= 0.5).all(axis=1) & (torso >= 5)
+        if self.require_in_frame:
+            anchors = points[:, [1, 2, 7, 8], :2]
+            valid &= ((anchors >= 0) & (anchors < [frames.shape[2], frames.shape[1]])).all(axis=(1, 2))
         if valid.any():
             points[:, :, :2] = (points[:, :, :2] - hips[:, None, :]) / np.median(torso[valid])
             points[points[:, :, 2] < 0.5, :2] = 0
@@ -176,14 +180,17 @@ def predict(model, features):
         ]).tolist()
 
 
-def write_predictions(path, rows, probabilities, coverage, *, allow_review):
+def write_predictions(path, rows, probabilities, coverage, *, allow_review, review_rejects=None):
+    if review_rejects is None:
+        review_rejects = [False] * len(rows)
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(("clip_id", "predicted_verdict", "good_lift_score", "pose_coverage"))
-        for row, probability, visible in zip(rows, probabilities, coverage, strict=True):
+        for row, probability, visible, disputed in zip(rows, probabilities, coverage, review_rejects, strict=True):
             label = LABELS[probability >= 0.5]
             if allow_review and (max(probability, 1 - probability) < REVIEW_THRESHOLD
-                                 or visible < MIN_POSE_COVERAGE):
+                                 or visible < MIN_POSE_COVERAGE
+                                 or (label == "no_lift" and disputed)):
                 label = "needs_review"
             writer.writerow((row["clip_id"], label, f"{probability:.8f}", f"{visible:.4f}"))
 
