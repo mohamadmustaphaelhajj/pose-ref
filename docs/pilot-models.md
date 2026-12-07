@@ -10,6 +10,22 @@ Both models learn the binary IWF verdict from the frozen pilot clips. A single m
 
 The primary metric forces a binary verdict for each method. The illustrative review policy abstains below a top-class softmax score of 0.60. For the pose model, the policy also abstains when fewer than half of sampled frames have usable hip and shoulder landmarks. The same pose coverage rule excludes low-coverage clips from pose training. The threshold is fixed and the scores are uncalibrated.
 
+## Rio holdout results
+
+Both trainable models used all 48 Paris attempts. The 52 Rio attempts include 25 official no lifts and 27 good lifts.
+
+| Model | Overall | Snatch | Clean and jerk | False passes | False rejects |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Paris majority | 25/52 (48.1%) | 8/21 | 17/31 | 0/25 | 27/27 |
+| Fine-tuned video | 28/52 (53.8%) | 13/21 | 15/31 | 24/25 | 0/27 |
+| Custom pose CNN | 40/52 (76.9%) | 19/21 | 21/31 | 3/25 | 9/27 |
+
+The video model called 51 of 52 attempts good lifts. Its fixed review policy deferred zero attempts. The pose CNN deferred three attempts and got 38 of the remaining 49 correct (77.6% accuracy at 94.2% coverage). It still falsely passed three official no lifts.
+
+All nine pose false rejects were clean and jerks. Each had usable shoulder and hip landmarks in at least 45 of 48 sampled frames. The source notes flag four completed-looking no lifts. The pose CNN falsely passed two, both with good-lift scores above 0.93. The video model falsely passed all four.
+
+The next comparison should add clean and jerk examples with visible clean, jerk, and overhead stabilization, as well as completed-looking no lifts. Reserve a new meet for testing any changes informed by the Rio results.
+
 ## Footage review
 
 The [clip preparation step](../data/phase-2.md#frozen-two-meet-pilot) removes audio and masks a lower-third region. Sampled frames still show venue displays and platform indicators in some Paris views, fragments of a Rio lower-third, and cuts to close-ups. These cues, camera changes, and the manually selected clip boundaries can correlate with the verdict. The pose CNN sees only joint coordinates and visibility, though framing and cuts can affect tracking. Rio contributes one women's division, while Paris is mostly one men's division. Treat the score as an exploratory cross-meet result for this split.
