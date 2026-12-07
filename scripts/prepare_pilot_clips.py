@@ -94,13 +94,13 @@ def cut(row, source, path):
     raise ValueError(f"Could not extract {row['clip_id']} from {url}: {detail}")
 
 
-def prepare(split, output, sources, workers, fetch_paris_women, reuse_v1_clips=None):
+def prepare(split, output, sources, workers, fetch_paris_women, reuse_clips=None, reuse_version=1):
     rows = read_split(split)
     original = {}
-    if reuse_v1_clips is not None:
+    if reuse_clips is not None:
         original = {
             row["clip_id"]: row
-            for row in read_split(Path(__file__).resolve().parents[1] / "data" / "pilot-split-v1.csv")
+            for row in read_split(Path(__file__).resolve().parents[1] / "data" / f"pilot-split-v{reuse_version}.csv")
         }
     fresh = []
     reused = []
@@ -126,7 +126,7 @@ def prepare(split, output, sources, workers, fetch_paris_women, reuse_v1_clips=N
             (packet / name).mkdir(parents=True)
         for row in reused:
             relative = Path(row["split"]) / f"{row['clip_id']}.mp4"
-            copyfile(reuse_v1_clips / relative, packet / relative)
+            copyfile(reuse_clips / relative, packet / relative)
         with ThreadPoolExecutor(max_workers=workers) as pool:
             jobs = [
                 pool.submit(cut, row, sources[row["replay_url"]], packet / row["split"] / f"{row['clip_id']}.mp4")
@@ -149,7 +149,9 @@ def main():
     women.add_argument("--fetch-paris-women", action="store_true", help="Seek missing women's clips directly from the indexed replays")
     parser.add_argument("--paris-women-49", type=Path)
     parser.add_argument("--paris-women-81", type=Path)
-    parser.add_argument("--reuse-v1-clips", type=Path, help="Copy matching clip files from the original pilot")
+    reuse = parser.add_mutually_exclusive_group()
+    reuse.add_argument("--reuse-v1-clips", type=Path, help="Copy matching clip files from the original pilot")
+    reuse.add_argument("--reuse-v2-clips", type=Path, help="Copy matching clip files from the first expansion")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     if args.workers < 1:
@@ -159,7 +161,10 @@ def main():
         WOMEN_81: args.paris_women_81, RIO_WOMEN: args.rio,
     }
     try:
-        prepare(args.split, args.output, sources, args.workers, args.fetch_paris_women, args.reuse_v1_clips)
+        prepare(
+            args.split, args.output, sources, args.workers, args.fetch_paris_women,
+            args.reuse_v2_clips or args.reuse_v1_clips, 2 if args.reuse_v2_clips else 1,
+        )
     except (ValueError, OSError, KeyError, InvalidOperation, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
 
