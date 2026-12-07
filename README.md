@@ -15,3 +15,7 @@ The [Paris 2024 footage audit](data/paris-source-audit.md) adds 32 matched attem
 ## Phase 2 — Dataset and evaluation
 
 The [dataset workflow](data/phase-2.md) covers the expanded Paris results, Olympic verdict index, manifest validation, and evaluation splits by meet and athlete.
+
+## Phase 3 — Pilot models
+
+The [Paris-to-Rio pilot](docs/pilot-models.md) compares a fine-tuned video classifier and a custom temporal CNN over joint trajectories on the same frozen split.
