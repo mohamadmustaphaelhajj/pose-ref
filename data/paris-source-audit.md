@@ -18,7 +18,7 @@ The manifest uses the 8,349-second Internet Archive derivative named `Weightlift
 - Several referee overlays appeared less than two seconds after the retained interval. The revised endpoints retain the bar return and exclude observed overlays for the current attempt. The green down lamp is a separate cue and also appears on some misses. Prior attempt results and arena scoreboards can remain visible.
 - An automated English speech screen flagged commentary around the outcome of Jang's 173 kg and Karapetyan's 180 kg snatches. Speech recognition can miss or mishear commentary. Treat the broadcast soundtrack as a potential source of label leakage even when the screen finds no phrase.
 
-The sample meets the initial target of 30–50 matched attempts. This was a footage review using sampled frames and the official results. It did not measure agreement with an independent referee reviewing clips without the verdicts. The `judgeable` field remains blank pending that review.
+The sample meets the initial target of 30–50 matched attempts. This was a footage review using sampled frames and the official results. It did not measure agreement with an independent referee reviewing clips without the verdicts. The `judgeable` field remains blank. An independent review would measure footage sufficiency and is optional for the Phase 1 source audit.
 
 The archive item lists no footage license. The Manama replay provider's terms describe personal viewing and restrict redistribution. Reuse permission remains unverified for both sources. The manifests contain source links and metadata. [Paris archive metadata](https://archive.org/metadata/weightlifting-paris-olympics-2024) · [Weightlifting House terms](https://weightliftinghouse.tv/terms)
 

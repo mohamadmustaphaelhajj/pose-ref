@@ -21,3 +21,5 @@ python scripts/import_manama.py /path/to/results.html /path/to/fresh-manifest.cs
 [paris-2024-m102a.csv](paris-2024-m102a.csv) contains matched attempts and approximate offsets for the exact replay file listed in each row. The visual observations use half-second samples around the lift and fifth-of-a-second samples around the ending verdict overlay. `no_current_verdict_overlay_observed` describes that screen. It does not establish the absence of other cues such as audio or scoreboard text. `not_needed` in `down_signal` denotes an obvious miss for which the signal was unnecessary to establish the observed failure. Blank fields and `unreviewed` indicate missing annotations. See the [Paris source audit](paris-source-audit.md).
 
 The [referee review protocol](referee-review.md) describes how to prepare and rate the 32 Paris clips.
+
+[Sources for expanding the dataset](source-expansion.md) lists a reusable source of Olympic verdicts and a separate clean-and-jerk video dataset.

@@ -1,6 +1,6 @@
 # Paris 2024 referee review
 
-Have a qualified weightlifting referee review the 32 clips before seeing the official results. This measures whether a referee can make the call from the footage available to the project. Keep the coordinator key private until the scorecard is complete.
+An optional review by a qualified weightlifting referee measures whether the camera view provides enough evidence to make the call. The official result supplies the outcome label. The pilot and dataset work can proceed with those labels while this review is pending. For an independent review, keep the official results and coordinator key private until the scorecard is complete.
 
 With Python 3.11 or newer and FFmpeg with libx264, run the following on a local copy of the audited Internet Archive derivative. The expected file is `Weightlifting - Men's 102kg.ia.mp4` (854 × 480). The generator verifies its SHA-256 digest before applying the offsets. Use a fresh output directory outside the repository. [Replay source and audit](paris-source-audit.md)
 
