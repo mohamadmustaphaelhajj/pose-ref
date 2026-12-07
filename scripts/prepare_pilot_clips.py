@@ -21,16 +21,26 @@ WOMEN_49 = PARIS + quote("Weightlifting Paris Olympics 2024/Women/Weightlifting 
 WOMEN_81 = PARIS + quote("Weightlifting Paris Olympics 2024/Women/Weightlifting - Women's 81kg Final.mp4")
 PARIS_WOMEN = {WOMEN, WOMEN_49, WOMEN_81}
 RIO_WOMEN = RIO + "Rio.Olympics.2016.08.06.Weightlifting.Womens.48kg.Group.A.720p.NBC.WEBRip.AAC2.0.H.264-BTW.mp4"
+LONDON = "https://archive.org/download/2012_London_Olympics_Weightlifting/"
+LONDON_MEN_77 = LONDON + quote("weightlifting 77kg men.mp4")
+LONDON_WOMEN_75 = LONDON + quote(
+    "London.2012.Weightlifting.Women.75kg.Final.720p.HDTV.MP2.0.x264-NTb/"
+    "London.2012.Weightlifting.Women.75kg.Final.720p.HDTV.MP2.0.x264-NTb (SD converted).mp4"
+)
+LONDON_REPLAYS = {LONDON_MEN_77, LONDON_WOMEN_75}
 REPLAYS = {
     MEN: ("sha256", "7fad4d242427b11504615532b36646516104ce96d7b8b0f570b337740c50f35e"),
     WOMEN: ("sha1", "7b589c7a183a274727904867e26b0f2249333dd3"),
     WOMEN_49: ("sha1", "9c3a948b05fd8e368c8616db660b80c550cb211e"),
     WOMEN_81: ("sha1", "578fe2db3cde0835e4f1d2c022972bf9c9658ead"),
     RIO_WOMEN: ("sha1", "2d04882155b162c3d2bc3da3816e4a01a8240422"),
+    LONDON_MEN_77: ("sha1", "f0056210dd66d3c3592f94787f7370b79edfaa72"),
+    LONDON_WOMEN_75: ("sha1", "d2ae507c2a1c44a56681d52036e1bcfdcc74dc44"),
 }
 
 PARIS_MASK = "drawbox=x=iw*86/854:y=ih*429/480:w=iw*194/854:h=ih*30/480:color=black:t=fill"
 RIO_MASK = "drawbox=x=58:y=322:w=190:h=24:color=black:t=fill"
+LONDON_MASK = "drawbox=x=iw*78/480:y=ih*236/270:w=iw*154/480:h=ih*24/270:color=black:t=fill"
 
 
 def read_split(path):
@@ -60,7 +70,8 @@ def check_replay(path, url):
 def cut(row, source, path):
     duration = Decimal(row["end_s"]) - Decimal(row["start_s"])
     url = row["replay_url"]
-    mask = RIO_MASK if url == RIO_WOMEN else PARIS_MASK
+    masks = {RIO_WOMEN: RIO_MASK, **dict.fromkeys(LONDON_REPLAYS, LONDON_MASK)}
+    mask = masks.get(url, PARIS_MASK)
     detail = "output duration differs from the manifest"
     for retry in range(1 if source is not None else 3):
         # A fresh query avoids reusing an incomplete HTTP range response.
@@ -142,9 +153,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("split", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--paris-men", type=Path, required=True)
-    parser.add_argument("--rio", type=Path, required=True)
-    women = parser.add_mutually_exclusive_group(required=True)
+    parser.add_argument("--paris-men", type=Path)
+    parser.add_argument("--rio", type=Path)
+    parser.add_argument("--london-men-77", type=Path)
+    parser.add_argument("--london-women-75", type=Path)
+    women = parser.add_mutually_exclusive_group()
     women.add_argument("--paris-women", type=Path)
     women.add_argument("--fetch-paris-women", action="store_true", help="Seek missing women's clips directly from the indexed replays")
     parser.add_argument("--paris-women-49", type=Path)
@@ -159,6 +172,7 @@ def main():
     sources = {
         MEN: args.paris_men, WOMEN: args.paris_women, WOMEN_49: args.paris_women_49,
         WOMEN_81: args.paris_women_81, RIO_WOMEN: args.rio,
+        LONDON_MEN_77: args.london_men_77, LONDON_WOMEN_75: args.london_women_75,
     }
     try:
         prepare(
