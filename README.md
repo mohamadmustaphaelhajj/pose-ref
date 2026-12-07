@@ -7,3 +7,5 @@ This project aims to predict the official verdict on a video of a snatch or clea
 Use official attempt results and full-session footage to assemble 30–50 reviewed attempts across the two lifts. Include obvious misses and completed-looking no lifts. Record whether the camera shows the athlete, barbell, finish, down signal, and bar return where applicable. Flag visible referee lights and verdict graphics, and record the footage reuse status.
 
 Attempt labels come from the official results. Video observations are recorded separately. See [the dataset schema](data/README.md).
+
+See the [Manama 2024 source audit](data/source-audit.md) and its [candidate attempt manifest](data/manama-2024-m61a.csv).

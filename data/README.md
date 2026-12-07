@@ -5,3 +5,13 @@ Each row represents one competition attempt. Identify it by meet, division, grou
 A video match requires the same athlete, lift, attempt number, and loaded weight, checked against the full-session footage. Store the video URL and start/end offsets in seconds. Include the setup and follow the attempt through the bar return or early termination. Record missing evidence explicitly. A matched clip must have a positive duration.
 
 Record camera view, obstructions, down signal, bar return, verdict cues, and whether a reviewer can make the call from the clip. Record failure phase only if visible and a rule violation only if supported by evidence. Keep footage reuse status separate from the official verdict. Publish clip references first and include downloadable media only where redistribution is permitted.
+
+## Manama candidate manifest
+
+[manama-2024-m61a.csv](manama-2024-m61a.csv) contains official result labels for the selected session. `video_status=pending` means the replay listing is identified and the individual attempt is awaiting verification. Set it to `matched` after confirming the offsets, or `unavailable` if the attempt cannot be located or reviewed. Leave observational fields blank until reviewed. See the [source audit](source-audit.md).
+
+To regenerate the initial manifest, save the official results page as HTML and run the Python standard-library importer. It writes to a new file so that it cannot overwrite video annotations.
+
+```sh
+python scripts/import_manama.py /path/to/results.html /path/to/fresh-manifest.csv
+```
