@@ -6,6 +6,7 @@ import csv
 from decimal import Decimal, InvalidOperation
 import hashlib
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
@@ -16,10 +17,15 @@ PARIS = "https://archive.org/download/weightlifting-paris-olympics-2024/"
 RIO = "https://archive.org/download/2016_Rio_Olympics_Weightlifting/"
 MEN = PARIS + quote("Weightlifting Paris Olympics 2024/Men/Weightlifting - Men's 102kg.ia.mp4")
 WOMEN = PARIS + quote("Weightlifting Paris Olympics 2024/Women/Weightlifting - Women's 59kg Final.mp4")
+WOMEN_49 = PARIS + quote("Weightlifting Paris Olympics 2024/Women/Weightlifting - Women's 49kg Final.mp4")
+WOMEN_81 = PARIS + quote("Weightlifting Paris Olympics 2024/Women/Weightlifting - Women's 81kg Final.mp4")
+PARIS_WOMEN = {WOMEN, WOMEN_49, WOMEN_81}
 RIO_WOMEN = RIO + "Rio.Olympics.2016.08.06.Weightlifting.Womens.48kg.Group.A.720p.NBC.WEBRip.AAC2.0.H.264-BTW.mp4"
 REPLAYS = {
     MEN: ("sha256", "7fad4d242427b11504615532b36646516104ce96d7b8b0f570b337740c50f35e"),
     WOMEN: ("sha1", "7b589c7a183a274727904867e26b0f2249333dd3"),
+    WOMEN_49: ("sha1", "9c3a948b05fd8e368c8616db660b80c550cb211e"),
+    WOMEN_81: ("sha1", "578fe2db3cde0835e4f1d2c022972bf9c9658ead"),
     RIO_WOMEN: ("sha1", "2d04882155b162c3d2bc3da3816e4a01a8240422"),
 }
 
@@ -88,13 +94,28 @@ def cut(row, source, path):
     raise ValueError(f"Could not extract {row['clip_id']} from {url}: {detail}")
 
 
-def prepare(split, output, sources, workers, fetch_paris_women):
+def prepare(split, output, sources, workers, fetch_paris_women, reuse_v1_clips=None):
     rows = read_split(split)
-    for url in {row["replay_url"] for row in rows}:
+    original = {}
+    if reuse_v1_clips is not None:
+        original = {
+            row["clip_id"]: row
+            for row in read_split(Path(__file__).resolve().parents[1] / "data" / "pilot-split-v1.csv")
+        }
+    fresh = []
+    reused = []
+    for row in rows:
+        if row["clip_id"] in original:
+            if row != original[row["clip_id"]]:
+                raise ValueError(f"Reused clip {row['clip_id']} differs from the original manifest")
+            reused.append(row)
+        else:
+            fresh.append(row)
+    for url in {row["replay_url"] for row in fresh}:
         source = sources[url]
         if source is not None:
             check_replay(source, url)
-        elif url != WOMEN or not fetch_paris_women:
+        elif url not in PARIS_WOMEN or not fetch_paris_women:
             raise ValueError(f"Provide a local source file for {url}")
     if output.exists():
         raise FileExistsError(f"Choose a new output directory: {output}")
@@ -103,15 +124,18 @@ def prepare(split, output, sources, workers, fetch_paris_women):
         packet = Path(tmp) / "clips"
         for name in {row["split"] for row in rows}:
             (packet / name).mkdir(parents=True)
+        for row in reused:
+            relative = Path(row["split"]) / f"{row['clip_id']}.mp4"
+            copyfile(reuse_v1_clips / relative, packet / relative)
         with ThreadPoolExecutor(max_workers=workers) as pool:
             jobs = [
                 pool.submit(cut, row, sources[row["replay_url"]], packet / row["split"] / f"{row['clip_id']}.mp4")
-                for row in rows
+                for row in fresh
             ]
             for job in jobs:
                 job.result()
         packet.rename(output)
-    print(f"Prepared {len(rows)} silent clips in {output}")
+    print(f"Prepared {len(rows)} silent clips in {output} ({len(reused)} reused)")
 
 
 def main():
@@ -122,14 +146,20 @@ def main():
     parser.add_argument("--rio", type=Path, required=True)
     women = parser.add_mutually_exclusive_group(required=True)
     women.add_argument("--paris-women", type=Path)
-    women.add_argument("--fetch-paris-women", action="store_true", help="Seek the five women's clips directly from the indexed replay")
+    women.add_argument("--fetch-paris-women", action="store_true", help="Seek missing women's clips directly from the indexed replays")
+    parser.add_argument("--paris-women-49", type=Path)
+    parser.add_argument("--paris-women-81", type=Path)
+    parser.add_argument("--reuse-v1-clips", type=Path, help="Copy matching clip files from the original pilot")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("Workers must be positive")
-    sources = {MEN: args.paris_men, WOMEN: args.paris_women, RIO_WOMEN: args.rio}
+    sources = {
+        MEN: args.paris_men, WOMEN: args.paris_women, WOMEN_49: args.paris_women_49,
+        WOMEN_81: args.paris_women_81, RIO_WOMEN: args.rio,
+    }
     try:
-        prepare(args.split, args.output, sources, args.workers, args.fetch_paris_women)
+        prepare(args.split, args.output, sources, args.workers, args.fetch_paris_women, args.reuse_v1_clips)
     except (ValueError, OSError, KeyError, InvalidOperation, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
 

@@ -23,3 +23,11 @@ The sample meets the initial target of 30–50 matched attempts. This was a foot
 The archive item lists no footage license. The Manama replay provider's terms describe personal viewing and restrict redistribution. Reuse permission remains unverified for both sources. The manifests contain source links and metadata. [Paris archive metadata](https://archive.org/metadata/weightlifting-paris-olympics-2024) · [Weightlifting House terms](https://weightliftinghouse.tv/terms)
 
 [Paris attempt manifest](paris-2024-m102a.csv)
+
+## Additional Paris matches
+
+The [expanded Paris manifest](paris-2024-candidates.csv) adds 37 intervals to the original men's 102 kg sample, covering all 69 official attempts when combined with the original manifest. The latest matching pass added 26 of those intervals. It used the attempt and weight graphics, athlete introductions or uniforms for repeated weights, and one-second frame samples to locate the live lifts.
+
+The same pass added Nicola Lagatao's second snatch at 59 kg in the women's 49 kg session and Ajah Matagi Elizabeth Pritchard Lolo's second snatch at 89 kg in the women's 81 kg session. The 81 kg broadcast repeats the attempt from additional angles after the live view, so the timestamp uses the first showing. The manifest records the exact Archive replay URL for each session.
+
+The 28 latest intervals were decoded from their listed replay files. Their endpoints are approximate. The broadcast cue review remains pending for these additions.
