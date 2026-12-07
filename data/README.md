@@ -15,3 +15,7 @@ To regenerate the initial manifest, save the official results page as HTML and r
 ```sh
 python scripts/import_manama.py /path/to/results.html /path/to/fresh-manifest.csv
 ```
+
+## Paris replay manifest
+
+[paris-2024-m102a.csv](paris-2024-m102a.csv) contains matched attempts and approximate offsets for the exact replay file listed in each row. The visual observations are based on sampled frames. `not_needed` in `down_signal` denotes an obvious miss for which the signal was unnecessary to establish the observed failure. Blank fields and `unreviewed` indicate missing annotations. See the [Paris source audit](paris-source-audit.md).

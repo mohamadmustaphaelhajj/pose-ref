@@ -9,3 +9,5 @@ Use official attempt results and full-session footage to assemble 30–50 review
 Attempt labels come from the official results. Video observations are recorded separately. See [the dataset schema](data/README.md).
 
 See the [Manama 2024 source audit](data/source-audit.md) and its [candidate attempt manifest](data/manama-2024-m61a.csv).
+
+The [Paris 2024 footage audit](data/paris-source-audit.md) adds 32 matched attempts across both lifts.
