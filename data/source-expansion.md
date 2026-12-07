@@ -20,4 +20,8 @@ The Internet Archive Paris replay collection offers women's and men's sessions. 
 
 The women's 59 kg Group A manifest contains 71 official attempts across 12 athletes. It covers 36 snatches (23 good lifts and 13 no lifts) and 35 clean and jerks (17 good lifts and 18 no lifts). One empty attempt slot was excluded. All 18 medalist entries in the CC BY workbook matched the corresponding IWF attempt numbers, weights, and outcomes. [Official IWF results](https://iwf.sport/results/results-by-events/results-by-events-2018-2025/?event_id=604) · [Women's 59 kg manifest](paris-2024-w59a.csv)
 
-The manifest identifies the matching session replay. Five attempts have approximate timestamps checked against sampled frames. These cover a good lift and a no lift in each lift type. The other 66 rows retain a pending video status. The women's sample is a source check and still needs closer review for exact boundaries and visible decision cues.
+The manifest identifies the matching session replay. The first pass matched five attempts, including two of Yenny Fernanda Alvarez Caicedo's completed-looking clean-and-jerk no lifts. The targeted pass added nine clean and jerks, including six official no lifts and three good lifts. It matched the live views against the athlete, attempt number, and weight, distinguished subsequent replays, and checked the decoded action around the boundaries. The added no lifts include failures in the clean and in the jerk. They still need a verdict-cue review before model use.
+
+## Independent evaluation replay
+
+The [London holdout inventory](london-holdout.md) reserves the women's 75 kg and men's 77 kg Group A sessions for evaluation. These sessions have viewable replays and official attempt results.
