@@ -8,11 +8,11 @@ The Olympic verdict index transforms Yuichi Abe's CC BY 4.0 workbook into a CSV 
 
 | Lift | Official IWF results | Matched to replay | Matched and cleared for training |
 | --- | ---: | ---: | ---: |
-| Snatch | 427 | 31 | 0 |
-| Clean and jerk | 379 | 30 | 0 |
-| Total | 806 | 61 | 0 |
+| Snatch | 427 | 47 | 0 |
+| Clean and jerk | 379 | 53 | 0 |
+| Total | 806 | 100 | 0 |
 
-The Paris expansion includes 11 newly matched attempts from the men's 102 kg session. Their intervals were reviewed with one-second frame samples and checked by decoding the referenced video. The broadcast cues in these new intervals still need review. The [Rio source audit](rio-source-audit.md) adds 69 official results and 13 replay matches from a second meet. The Olympic verdict index is outside the counts above.
+The Paris expansion includes 11 newly matched attempts from the men's 102 kg session. Their intervals were reviewed with one-second frame samples and checked by decoding the referenced video. The broadcast cues in these new intervals still need review. The [Rio source audit](rio-source-audit.md) adds 69 official results and 52 replay matches from a second meet. The Olympic verdict index is outside the counts above.
 
 ## Validate and count attempts
 
