@@ -1,4 +1,4 @@
-"""Score good lift, no lift, and abstention predictions on the frozen Rio holdout."""
+"""Score good lift, no lift, and abstention predictions on a frozen holdout."""
 
 import argparse
 from collections import Counter

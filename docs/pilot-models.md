@@ -136,3 +136,7 @@ python scripts/compare_pilot_pools.py data/pilot-split-v1.csv data/pilot-split-v
 | Mean across seeds | 61.5% | 58.3% | 56.0% | 50.7% |
 
 The expanded model's lower mean false-pass rate includes seed 44, which rejected all 52 attempts. The other expanded runs passed 21 and 17 of the 25 official no lifts. With the fixed review policy enabled, the original pool averaged 15.7 correct verdicts and 26.3 deferrals per run. The expanded pool averaged 9.3 correct verdicts and 33.7 deferrals. It deferred 52, 49, and zero attempts across seeds 42, 43, and 44 respectively. The original pose CNN remains the reference on Rio. The London holdout was kept outside training and scoring.
+
+## London evaluation
+
+The original pose CNN was evaluated on the [frozen London holdout](../data/london-holdout.md#original-pose-cnn-evaluation). The report includes the saved-checkpoint command, decision coverage, and error counts by lift.
