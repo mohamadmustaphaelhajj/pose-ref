@@ -1,0 +1,9 @@
+# Olympic Weightlifting Judge
+
+This project aims to predict the official verdict on a video of a snatch or clean and jerk. The eventual app will return **good lift**, **no lift**, or **needs review** when footage is incomplete or the prediction is uncertain.
+
+## Phase 1 — Source audit
+
+Use official attempt results and full-session footage to assemble 30–50 reviewed attempts across the two lifts. Include obvious misses and completed-looking no lifts. Record whether the camera shows the athlete, barbell, finish, down signal, and bar return where applicable. Flag visible referee lights and verdict graphics, and record the footage reuse status.
+
+Attempt labels come from the official results. Video observations are recorded separately. See [the dataset schema](data/README.md).
