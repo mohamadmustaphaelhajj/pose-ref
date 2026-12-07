@@ -57,3 +57,37 @@ python scripts/score_pilot.py data/pilot-split-v1.csv /path/to/new-video-run/pre
 ```
 
 Each trainable model writes `predictions.csv`, `predictions-with-review.csv`, and a checkpoint for the trained layers. Reuse the original asset for the frozen feature extractor. Score either prediction CSV with the same scoring command.
+
+## Expanded Paris training run
+
+[Split v2](../data/pilot-split-v2.csv) adds 28 Paris attempts to the original 48. The additions comprise 26 men's 102 kg attempts, one women's 49 kg snatch and one women's 81 kg snatch. The new training pool contains 43 snatches and 33 clean and jerks. The 17 recently matched Rio attempts stay outside this experiment.
+
+The run reused the original 100 clip files byte for byte and exported the 28 additions with the same audio removal and lower-third mask. Review of six frames per added clip found camera cuts, venue scoreboards, and platform lamps. The pose CNN consumes joint trajectories and visibility. Lighting, camera angles, and cuts can still affect which joints the tracker finds.
+
+Retraining uses the same landmark extractor, CNN initialization seed, preprocessing, 40 epochs, and 0.60 review threshold. The larger pool gives each epoch more batches. The model fitted on 75 of 76 clips. Wesley Brian Kitts's second clean and jerk had usable hip and shoulder landmarks in 5 of 48 sampled frames and fell below the 50% training cutoff. Rio has already been scored, so these 52 attempts serve as a repeat benchmark. A new competition is needed for an independent evaluation of changes informed by Rio.
+
+```sh
+python scripts/prepare_pilot_clips.py data/pilot-split-v2.csv /path/to/new-clips \
+  --paris-men /path/to/paris102.mp4 --rio /path/to/rio48.mp4 \
+  --fetch-paris-women --reuse-v1-clips /path/to/original-clips
+python scripts/train_pilot.py pose data/pilot-split-v2.csv /path/to/new-clips /path/to/new-pose-run \
+  --weights /path/to/pose_landmarker_lite.task --threads 1
+python scripts/score_pilot.py data/pilot-split-v1.csv /path/to/new-pose-run/predictions.csv
+```
+
+### Repeat benchmark results
+
+| Metric | Original pose CNN | Expanded pose CNN |
+| --- | ---: | ---: |
+| Accuracy with a verdict on every attempt | 40/52 (76.9%) | 35/52 (67.3%) |
+| Snatch | 19/21 | 19/21 |
+| Clean and jerk | 21/31 | 16/31 |
+| False passes among official no lifts | 3/25 | 16/25 |
+| False rejects among official good lifts | 9/27 | 1/27 |
+| False passes on annotated completed-looking no lifts | 2/4 | 4/4 |
+| Accuracy on attempts decided under the review policy | 38/49 (77.6%) | 35/49 (71.4%) |
+| Attempts deferred under the review policy | 3/52 | 3/52 |
+
+The expanded model corrected eight prior errors and made thirteen new errors. The entire net drop came from clean and jerks. The expanded model called 27 of 31 clean and jerks good lifts, including 14 of the 17 official no lifts. The original model called six clean and jerks good lifts, including one official no lift. The review policy reduced the expanded model's overall false passes to 13 of 25.
+
+The new data were concentrated in a single men's division. This repeat benchmark favors the original model for the pilot. A next experiment can add clean and jerk examples from more divisions and meets, with an emphasis on completed-looking no lifts, and evaluate on a fresh meet.
