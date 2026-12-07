@@ -91,3 +91,24 @@ python scripts/score_pilot.py data/pilot-split-v1.csv /path/to/new-pose-run/pred
 The expanded model corrected eight prior errors and made thirteen new errors. The entire net drop came from clean and jerks. The expanded model called 27 of 31 clean and jerks good lifts, including 14 of the 17 official no lifts. The original model called six clean and jerks good lifts, including one official no lift. The review policy reduced the expanded model's overall false passes to 13 of 25.
 
 The new data were concentrated in a single men's division. This repeat benchmark favors the original model for the pilot. A next experiment can add clean and jerk examples from more divisions and meets, with an emphasis on completed-looking no lifts, and evaluate on a fresh meet.
+
+## Comparison with the same optimizer update budget
+
+Each pool was trained with seeds 42, 43, and 44. Every run used 240 optimizer updates with eight clips per batch, the original architecture, and the same preprocessing and review threshold. The fixed-budget runs drop the incomplete final batch of each shuffled epoch. The original pool therefore uses 40 full epochs. The expanded pool uses 26 full epochs and six batches of the next epoch. The pose filter retained 48 and 75 clips respectively. Predicted verdicts and scores from seed 42 on the original pool matched the first pilot's CSVs byte for byte.
+
+| Seed | Correct, original | Correct, expanded | False passes, original | False passes, expanded |
+| --- | ---: | ---: | ---: | ---: |
+| 42 | 40/52 | 41/52 | 3/25 | 9/25 |
+| 43 | 38/52 | 42/52 | 3/25 | 8/25 |
+| 44 | 35/52 | 36/52 | 2/25 | 5/25 |
+| Mean across seeds | 72.4% | 76.3% | 10.7% | 29.3% |
+
+With the fixed review policy, both pools averaged 36 correct verdicts out of 52. The original pool averaged 2.3 false passes and 3 deferrals per run. The expanded pool averaged 5.7 false passes and 7 deferrals. Counts with a verdict on every attempt include an average of 11.7 versus 5.0 false rejects per run. These three seeds describe training variation on the same clips. Rio remains a development benchmark, and [London 2012 is reserved for a separate evaluation](../data/london-holdout.md).
+
+The expanded pool improved overall accuracy in every paired run and increased false passes in every paired run. At seed 42 its accuracy was 41/52 at 240 updates versus 35/52 in the earlier 40-epoch run. The batch handling also differs, so this comparison leaves the individual effects of training duration and batch handling unresolved. The original model remains the pilot reference for false passes.
+
+```sh
+python scripts/compare_pose_pools.py data/pilot-split-v1.csv data/pilot-split-v2.csv \
+  /path/to/prepared-v2-clips /path/to/new-benchmark-run \
+  --weights /path/to/pose_landmarker_lite.task --updates 240 --seeds 42 43 44
+```
