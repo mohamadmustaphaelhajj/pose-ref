@@ -8,11 +8,13 @@ The Olympic verdict index transforms Yuichi Abe's CC BY 4.0 workbook into a CSV 
 
 | Lift | Official IWF results | Matched to replay | Matched and cleared for training |
 | --- | ---: | ---: | ---: |
-| Snatch | 427 | 47 | 0 |
-| Clean and jerk | 379 | 53 | 0 |
-| Total | 806 | 100 | 0 |
+| Snatch | 427 | 79 | 0 |
+| Clean and jerk | 379 | 66 | 0 |
+| Total | 806 | 145 | 0 |
 
-The Paris expansion includes 11 newly matched attempts from the men's 102 kg session. Their intervals were reviewed with one-second frame samples and checked by decoding the referenced video. The broadcast cues in these new intervals still need review. The [Rio source audit](rio-source-audit.md) adds 69 official results and 52 replay matches from a second meet. The Olympic verdict index is outside the counts above.
+The [Paris footage audit](paris-source-audit.md#additional-paris-matches) covers the completed men's 102 kg session and the first matches in the women's 49 kg and 81 kg sessions. The [Rio source audit](rio-source-audit.md) covers all 69 official attempts from the women's 48 kg session. The Olympic verdict index is outside the counts above.
+
+The remaining 661 records comprise 603 Paris attempts across nine sessions and 58 Manama attempts. The Paris manifests identify the source file for each session, and all ten indexed Paris files returned HTTP byte ranges during the source check. The Manama replay listing presents a sign-in option. [Paris archive metadata](https://archive.org/metadata/weightlifting-paris-olympics-2024) · [Manama replay](https://weightliftinghouse.tv/programs/m-61-a-world-championships-2024-2c93bc)
 
 ## Validate and count attempts
 
@@ -58,7 +60,7 @@ python scripts/import_olympic_verdicts.py /path/to/source.xlsx /path/to/new-inde
 | Paris train | 13 / 13 | 10 / 12 | 48 |
 | Rio test | 13 / 8 | 14 / 17 | 52 |
 
-Rebuild the identical split from the committed manifests.
+To reproduce the frozen split, run this command with the manifest revisions from commit `d102147`. Running it against current manifests would include later replay matches.
 
 ```sh
 python scripts/dataset.py pilot-split data/paris-2024-*.csv data/rio-2016-w48a.csv \
