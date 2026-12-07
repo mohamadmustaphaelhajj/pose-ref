@@ -22,6 +22,10 @@ The women's 59 kg Group A manifest contains 71 official attempts across 12 athle
 
 The manifest identifies the matching session replay. The first pass matched five attempts, including two of Yenny Fernanda Alvarez Caicedo's completed-looking clean-and-jerk no lifts. The targeted pass added nine clean and jerks, including six official no lifts and three good lifts. It matched the live views against the athlete, attempt number, and weight, distinguished subsequent replays, and checked the decoded action around the boundaries. The added no lifts include failures in the clean and in the jerk. They still need a verdict-cue review before model use.
 
+### Paris women's 81 kg clean and jerks
+
+Four additional clean and jerks were matched and decoded in this division, including three official no lifts. Kim Suhyeon's second attempt at 147 kg is a completed-looking official no lift. The footage shows a standing overhead hold and bar return, followed by three white lights in the broadcast graphic. The official IWF record supplies the label. The footage review leaves rule attribution open. [Paris candidates manifest](paris-2024-candidates.csv)
+
 ## Independent evaluation replay
 
 The [London holdout inventory](london-holdout.md) reserves the women's 75 kg and men's 77 kg Group A sessions for evaluation. These sessions have viewable replays and official attempt results.
