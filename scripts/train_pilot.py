@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import csv
+from math import ceil
 from pathlib import Path
 import subprocess
 
@@ -132,29 +133,47 @@ def extract(model, rows, clips, split):
     return torch.stack(features), np.array(coverage)
 
 
-def fit(model, features, labels):
+def fit(model, features, labels, *, seed=SEED, updates=None):
     classifier = model.classifier
     optimizer = torch.optim.AdamW(classifier.parameters(), lr=model.learning_rate)
     batches = DataLoader(
         TensorDataset(features, labels), batch_size=model.batch_size, shuffle=True,
-        generator=torch.Generator().manual_seed(SEED),
+        generator=torch.Generator().manual_seed(seed), drop_last=updates is not None,
     )
-    for epoch in range(model.epochs):
+    if not len(batches):
+        raise ValueError("Expected at least one training batch")
+    budget = updates if updates is not None else model.epochs * len(batches)
+    epochs = ceil(budget / len(batches))
+    steps = 0
+    for epoch in range(epochs):
         classifier.train()
         # Keep the pretrained batch-normalization statistics fixed on the small pilot.
         for layer in classifier.modules():
             if isinstance(layer, nn.BatchNorm3d):
                 layer.eval()
         loss_sum = 0
+        examples = 0
         for inputs, targets in batches:
             optimizer.zero_grad()
             loss = nn.functional.cross_entropy(classifier(inputs), targets)
             loss.backward()
             optimizer.step()
             loss_sum += loss.item() * len(targets)
-        if epoch == 0 or (epoch + 1) % (5 if isinstance(model, PoseCNN) else 2) == 0:
-            print(f"Epoch {epoch + 1}/{model.epochs}: train loss {loss_sum / len(labels):.4f}", flush=True)
+            examples += len(targets)
+            steps += 1
+            if steps == budget:
+                break
+        if epoch == 0 or steps == budget or (epoch + 1) % (5 if isinstance(model, PoseCNN) else 2) == 0:
+            print(f"Epoch {epoch + 1}/{epochs}: train loss {loss_sum / examples:.4f} after {steps} updates", flush=True)
     classifier.eval()
+
+
+def predict(model, features):
+    with torch.inference_mode():
+        return torch.cat([
+            model.classifier(batch).softmax(dim=1)[:, 1]
+            for batch in features.split(model.batch_size)
+        ]).tolist()
 
 
 def write_predictions(path, rows, probabilities, coverage, *, allow_review):
@@ -200,11 +219,7 @@ def run(args):
     torch.save(model.classifier.state_dict(), args.output / "classifier.pt")
 
     held_out, visible = extract(model, test, args.clips, "test")
-    with torch.inference_mode():
-        probabilities = torch.cat([
-            model.classifier(batch).softmax(dim=1)[:, 1]
-            for batch in held_out.split(model.batch_size)
-        ]).tolist()
+    probabilities = predict(model, held_out)
     write_predictions(args.output / "predictions.csv", test, probabilities, visible, allow_review=False)
     write_predictions(args.output / "predictions-with-review.csv", test, probabilities, visible, allow_review=True)
 

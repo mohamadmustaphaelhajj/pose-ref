@@ -9,12 +9,12 @@ The Olympic verdict index transforms Yuichi Abe's CC BY 4.0 workbook into a CSV 
 | Lift | Official IWF results | Matched to replay | Matched and cleared for training |
 | --- | ---: | ---: | ---: |
 | Snatch | 427 | 79 | 0 |
-| Clean and jerk | 379 | 66 | 0 |
-| Total | 806 | 145 | 0 |
+| Clean and jerk | 379 | 75 | 0 |
+| Total | 806 | 154 | 0 |
 
 The [Paris footage audit](paris-source-audit.md#additional-paris-matches) covers the completed men's 102 kg session and the first matches in the women's 49 kg and 81 kg sessions. The [Rio source audit](rio-source-audit.md) covers all 69 official attempts from the women's 48 kg session. The Olympic verdict index is outside the counts above.
 
-The remaining 661 records comprise 603 Paris attempts across nine sessions and 58 Manama attempts. The Paris manifests identify the source file for each session, and all ten indexed Paris files returned HTTP byte ranges during the source check. The Manama replay listing presents a sign-in option. [Paris archive metadata](https://archive.org/metadata/weightlifting-paris-olympics-2024) · [Manama replay](https://weightliftinghouse.tv/programs/m-61-a-world-championships-2024-2c93bc)
+The remaining 652 records comprise 594 Paris attempts across nine sessions and 58 Manama attempts. The Paris manifests identify the source file for each session, and all ten indexed Paris files returned HTTP byte ranges during the source check. The Manama replay listing presents a sign-in option. [Paris archive metadata](https://archive.org/metadata/weightlifting-paris-olympics-2024) · [Manama replay](https://weightliftinghouse.tv/programs/m-61-a-world-championships-2024-2c93bc)
 
 ## Validate and count attempts
 
