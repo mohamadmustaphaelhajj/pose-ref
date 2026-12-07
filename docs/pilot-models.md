@@ -112,3 +112,27 @@ python scripts/compare_pose_pools.py data/pilot-split-v1.csv data/pilot-split-v2
   /path/to/prepared-v2-clips /path/to/new-benchmark-run \
   --weights /path/to/pose_landmarker_lite.task --updates 240 --seeds 42 43 44
 ```
+
+## Matched-budget pretrained video comparison
+
+[Split v3](../data/pilot-split-v3.csv) adds the nine women's 59 kg clean and jerks to v2. The comparison uses 48 original and 85 expanded Paris clips and the same 52 Rio attempts. The 128 v2 clip files were preserved byte for byte. The nine added inputs were trimmed from the indexed replay, silenced, and given the existing Paris lower-third mask. Six evenly spaced frames per clip were reviewed. Arena scoreboards, platform lamps, and broadcast remnants can still be visible, so this remains an exploratory video benchmark.
+
+Both pools start from the same R3D-18 Kinetics-400 weights. The frozen stages are evaluated once per clip. The final residual stage and classification head are then trained for 96 updates with batches of four, fixed pretrained batch-normalization statistics, and seeds 42, 43, and 44. Incomplete final batches are dropped. The 96-update budget matches the original eight-epoch run on 48 clips. Both pools use the same 0.60 review threshold.
+
+```sh
+python scripts/prepare_pilot_clips.py data/pilot-split-v3.csv /path/to/new-clips \
+  --paris-men /path/to/paris102.mp4 --rio /path/to/rio48.mp4 \
+  --fetch-paris-women --reuse-v2-clips /path/to/v2-clips
+python scripts/compare_pilot_pools.py data/pilot-split-v1.csv data/pilot-split-v3.csv \
+  /path/to/new-clips /path/to/new-video-benchmark \
+  --model video --weights /path/to/r3d_18-b3b3357e.pth --updates 96 --seeds 42 43 44 --threads 2
+```
+
+| Seed | Correct, original | Correct, expanded | False passes, original | False passes, expanded |
+| --- | ---: | ---: | ---: | ---: |
+| 42 | 28/52 | 31/52 | 24/25 | 21/25 |
+| 43 | 34/52 | 35/52 | 7/25 | 17/25 |
+| 44 | 34/52 | 25/52 | 11/25 | 0/25 |
+| Mean across seeds | 61.5% | 58.3% | 56.0% | 50.7% |
+
+The expanded model's lower mean false-pass rate includes seed 44, which rejected all 52 attempts. The other expanded runs passed 21 and 17 of the 25 official no lifts. With the fixed review policy enabled, the original pool averaged 15.7 correct verdicts and 26.3 deferrals per run. The expanded pool averaged 9.3 correct verdicts and 33.7 deferrals. It deferred 52, 49, and zero attempts across seeds 42, 43, and 44 respectively. The original pose CNN remains the reference on Rio. The London holdout was kept outside training and scoring.
