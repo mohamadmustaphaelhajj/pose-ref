@@ -8,26 +8,28 @@ The Olympic verdict index transforms Yuichi Abe's CC BY 4.0 workbook into a CSV 
 
 | Lift | Official IWF results | Matched to replay | Matched and cleared for training |
 | --- | ---: | ---: | ---: |
-| Snatch | 391 | 26 | 0 |
-| Clean and jerk | 346 | 22 | 0 |
-| Total | 737 | 48 | 0 |
+| Snatch | 427 | 31 | 0 |
+| Clean and jerk | 379 | 30 | 0 |
+| Total | 806 | 61 | 0 |
 
-The Paris expansion includes 11 newly matched attempts from the men's 102 kg session. Their intervals were reviewed with one-second frame samples and checked by decoding the referenced video. The broadcast cues in these new intervals still need review. The Olympic verdict index is outside the counts above.
+The Paris expansion includes 11 newly matched attempts from the men's 102 kg session. Their intervals were reviewed with one-second frame samples and checked by decoding the referenced video. The broadcast cues in these new intervals still need review. The [Rio source audit](rio-source-audit.md) adds 69 official results and 13 replay matches from a second meet. The Olympic verdict index is outside the counts above.
 
 ## Validate and count attempts
 
 ```sh
-python scripts/dataset.py report data/manama-2024-m61a.csv data/paris-2024-*.csv
+python scripts/dataset.py report data/manama-2024-m61a.csv data/paris-2024-*.csv data/rio-2016-w48a.csv
 ```
 
 Use the official manifest for clip matching. For each verified interval, record the replay URL, offsets, visibility notes, and `video_status=matched`. When a source has documented permission for the intended model use, record `footage_reuse=training_allowed` and add a `training_permission_ref` column with the license or permission record. A pending or unverified entry remains available for discovery. Keep the scoreboard, referee decision lights, and commentary out of model inputs. Check camera cuts and preserve the down signal when it provides evidence about the lift.
+
+The [draft footage request](footage-permission-request.md) identifies an IOC contact route and the proposed usage to clear before using the Olympic broadcasts for modeling.
 
 ## Freeze an evaluation split
 
 Choose distinct validation and test meets when enough cleared clips are available. Use canonical athlete IDs across all meets, including aliases or country changes. The IWF manifests use IWF athlete IDs. The workbook index can contribute clips after matching to those identities.
 
 ```sh
-python scripts/dataset.py split data/manama-2024-m61a.csv data/paris-2024-*.csv \
+python scripts/dataset.py split data/manama-2024-m61a.csv data/paris-2024-*.csv data/rio-2016-w48a.csv \
   --validation-meet "Validation meet name" \
   --test-meet "Test meet name" \
   --output /path/to/split-v1.csv

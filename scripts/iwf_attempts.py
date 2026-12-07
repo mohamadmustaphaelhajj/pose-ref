@@ -27,9 +27,10 @@ def read_division(section, group="A"):
             athlete_id = re.search(r'&id=(\d+)"', card)[1]
             name = re.search(r'not__cell__767">\s*<p>\s*([^<]+?)\s*</p>', card)[1]
             for attempt, value in enumerate(values, start=1):
+                value = value.strip()
                 if value == "---":
                     continue
-                match = re.fullmatch(r"(\d+)|<strike>(\d+)</strike>", value)
+                match = re.fullmatch(r"(\d+)|<strike>\s*(\d+)\s*</strike>", value)
                 if not match:
                     raise ValueError(f"Unknown result for athlete {athlete_id}: {value!r}")
                 yield {
