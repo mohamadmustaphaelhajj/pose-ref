@@ -50,3 +50,32 @@ Decision coverage was 55/72 (76.4%). Fourteen of the 17 deferred clips had pose 
 With a verdict forced on every clip, overall accuracy was 47/72 (65.3%), with 27/39 correct snatches and 20/33 correct clean and jerks. The model falsely passed one of 26 no lifts and falsely rejected 24 of 46 good lifts. An always-good prediction would get 46/72 (63.9%) on London and pass all 26 official no lifts. The forced-verdict Rio benchmark was 40/52 (76.9%). London comprises two divisions and is now an observed benchmark for future work.
 
 As a checkpoint check, the inference runner reproduced eight original Rio predictions, scores, and pose-coverage values exactly. The run generated both London prediction CSVs before scoring either policy.
+
+## Pose coverage follow-up
+
+The low-coverage review sampled six frames from each of the 14 London clips below the 50% cutoff. Close-ups often left the athlete's hips outside the frame. Nine of the 17 false rejects had usable pose landmarks in at least 90% of sampled frames, so tracker coverage accounts for only part of the problem.
+
+The optional retry uses the MediaPipe Full task on clips below 50% coverage. For the retry, all four hip and shoulder anchors must be visible and inside the image. The model uses the retry track only when it reaches 50% coverage. The classifier checkpoint and review thresholds stay the same. [MediaPipe Full task](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task)
+
+```sh
+python scripts/predict_pose.py data/london-holdout-v1.csv /path/to/london-clips /path/to/retry-run \
+  --weights /path/to/pose_landmarker_lite.task --retry-weights /path/to/pose_landmarker_full.task \
+  --checkpoint /path/to/original-pose/classifier.pt
+```
+
+The Full task used here has SHA-256 `5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1`. All 52 Rio clips passed the original coverage check, and both Rio prediction CSVs reproduced byte for byte with retry enabled. The London comparison reuses the observed holdout and measures changes on those clips.
+
+The optional `--review-checkpoint` flags a disputed rejection for review when the second checkpoint scores a good lift at 0.60 or higher and the original track meets the coverage cutoff. This experiment uses the saved [expanded pose CNN](../docs/pilot-models.md#expanded-paris-training-run) trained on 75 clips as the second checkpoint. Automatic passes still come from the primary model. The second checkpoint scores the original track even when pose retry is enabled.
+
+On the Rio development clips, disagreement review sent 16 additional attempts to review. Seven were false rejects and nine were correct rejects. False passes stayed at 3/25, and coverage fell from 49/52 to 33/52. A clean-and-jerk threshold sweep also showed a tradeoff. With the original scores, lowering the good-lift cutoff from 0.60 to 0.40 correctly passed one additional lift and falsely passed one additional no lift.
+
+| London policy | Correct among decided | False passes | False rejects | Deferred |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 38/55 | 0/26 | 17/46 | 17/72 |
+| Tracker retry | 40/57 | 0/26 | 17/46 | 15/72 |
+| Disagreement review | 38/50 | 0/26 | 12/46 | 22/72 |
+| Both options | 40/52 | 0/26 | 12/46 | 20/72 |
+
+The retry raised three clips above the coverage cutoff. Two official snatch no lifts received correct verdicts, and one attempt still went to review based on score. Disagreement review moved five valid lifts from automatic rejection to review. With both options, the model correctly decided 24 of 30 snatches and 16 of 22 clean and jerks. Both options are opt-in.
+
+To reproduce the combined result, add `--review-checkpoint /path/to/expanded-pose/classifier.pt` to the retry command and score the review CSV.
