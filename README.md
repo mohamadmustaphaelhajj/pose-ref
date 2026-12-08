@@ -25,3 +25,5 @@ The [Paris-to-Rio pilot](docs/pilot-models.md) compares a fine-tuned video class
 The [clean-and-jerk benchmark](docs/clean-jerk-evidence.md) compares joint, lift-phase, and barbell features at matched review coverage on Rio and London.
 
 The [overhead-control benchmark](docs/overhead-control.md) tests a smaller model built from wrist height, time overhead, and projected arm extension.
+
+The [hard-case dataset](docs/clean-jerk-hard-cases.md) pairs official no lifts that reached overhead with comparable good lifts.

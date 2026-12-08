@@ -1,0 +1,32 @@
+case_clip_id,control_clip_id,role,case_type,finish_view,case_focus_start_s,case_focus_end_s,observation
+70819e2108ca35a06591,9b4a5fa1974b0f5a7bb2,train,completed_looking,near_front,9.5,13.1,Rises from the split and stands with the bar overhead before lowering it.
+e923ac2f87bb0a3ebb1b,404a53b647b7b6ce9b91,train,completed_looking,near_front,10.8,15.6,Stands with feet settled and holds the bar overhead through multiple samples before lowering.
+e56847d16328704aa86c,4cea68deac08c6f2cdfa,train,completed_looking,side_oblique,17.1,20.5,Appears upright with the bar overhead before lowering. The near plate partly obscures the arms.
+cf8849b03610a1ed66ad,63f6ef1d3b682fad725c,train,unsettled_finish,near_front,7.8,9.5,"Receives the bar above head height briefly, then lowers it without a sustained recovered stance."
+97ac01e13a8bf8083196,63d6e85752d60d2420c0,train,completed_looking,near_front,8.3,12.1,Recovers to an upright stance and holds overhead before the bar descends.
+a9d9e072bcc15c7cea0f,7d855feb98daedd00b26,train,completed_looking,near_front,8.9,12.0,Stands nearly still with the bar overhead before lowering it.
+34b15b61a4ed29fbfa2f,5e6fda7dbf0a6c62ae54,train,completed_looking,side_oblique,12.5,20.4,Rises to a visible overhead hold and returns the bar. The side view limits visibility of the far elbow.
+de9a2648a71902169cdb,548ba0f00a1765a1b40c,train,unsettled_finish,near_front,7.1,8.8,The bar reaches overhead; the athlete lowers it before a standing hold.
+c391c64cddb7381b3ec1,5e6fda7dbf0a6c62ae54,train,unsettled_finish,side_oblique,10.2,15.3,"Receives overhead and rises, but moves under a tilting bar and releases it."
+f20d69c616089ce0a5b1,702934c09ad2c6043e51,train,unsettled_finish,near_front,7.8,13.9,Keeps the bar overhead for several seconds while stepping; the bar tips forward during the descent.
+df2bea014647ad7fb7aa,f34fab395904d76c5610,train,unsettled_finish,near_front,11.9,13.8,"Receives the bar in the split, moves forward, and lowers it before standing still."
+454226c66e270e7c40d9,c36a85f82eec5d936484,development,completed_looking,near_front,9.0,13.2,"Recovers to upright, holds the bar overhead, then lowers it."
+4e1d42b2c8a3c16d604a,c36a85f82eec5d936484,development,completed_looking,near_front,7.7,11.3,Stands with both feet together during a sustained overhead hold and lowers the bar.
+fff4fe44bd2b216ff8e9,d3461a4fcfedee2466bf,development,unsettled_finish,near_front,10.0,12.3,"Raises the bar overhead, adjusts her stance briefly, and lowers it soon afterward."
+81974dcbe80a512a11f7,7fff00fa518384f45d20,development,unsettled_finish,near_front,8.0,9.7,Receives overhead and shifts under the bar before bringing it down.
+ff76d3cfecea40a16e4d,58894c98f3feca85906f,development,unsettled_finish,near_front,11.2,13.3,Receives above the head briefly before the bar slips down in front.
+a3b10c1cf5321a1c9d72,3a46a80da30f6405a5b2,development,unsettled_finish,near_front,12.1,14.6,Receives the bar overhead and moves one foot in before the bar descends.
+775d5e3a835760ca1429,7e4176c09b48e2732e4b,development,unsettled_finish,near_front,13.2,15.1,Receives the bar overhead and lowers it during stance recovery.
+981a4177a819638f4f92,1763c920f8410062e127,development,unsettled_finish,near_front,11.2,13.1,Moves her feet toward a recovered stance; the bar descends before a sustained hold.
+dcfb4d1ccd81330ba414,362e7bbe04ec747cf3d2,development,unsettled_finish,near_front,10.1,12.0,"The bar reaches overhead briefly, then comes down before a recovered hold."
+0dd38ef58f553989c842,d0972a509340acd37eeb,development,completed_looking,near_front,8.9,11.5,Appears upright with the bar overhead; takes a step as the bar descends.
+4ad27398fd433af72ad1,1f5b4f81999cf90e5f81,repeat,unsettled_finish,near_front,10.8,13.0,Receives the bar overhead in a wide split and lowers it while recovering.
+87141a0652b58fc2b471,6adc58b60796e01b38ea,repeat,unsettled_finish,near_front,7.8,11.8,Supports the bar overhead for several seconds but stays split and drops it while attempting recovery.
+cafc71ab9bf06210210e,bd3f353e86e04f896a43,repeat,unsettled_finish,near_front,7.6,11.4,Receives overhead and holds in the split for several seconds before dropping the bar.
+fe61fd289c21941e6f36,ada8e88dfc9aaababa96,repeat,unsettled_finish,near_front,8.4,10.1,Receives the bar overhead and lowers it during stance recovery.
+0f6e8341f96ec44f9981,0bb10ae172a1c92fddda,repeat,unsettled_finish,near_front,8.0,9.8,Receives the bar overhead briefly and follows the bar down to the platform.
+3a8f41b292571fb7d305,8c666ebc5e2d13687984,repeat,unsettled_finish,near_front,10.7,12.3,The bar reaches overhead in a split and comes down before the feet recover.
+7a9013f3de9c09c6ffdc,e2ef68f5e77f8b4148c6,repeat,unsettled_finish,near_front,13.2,14.8,The bar rises above the head briefly and descends before a standing hold.
+f93e01398552235bfbc6,dab14e714fdbdea0acb8,repeat,unsettled_finish,near_front,9.0,10.9,Receives overhead and starts to stand from a deep split but loses the bar forward.
+aaf21b52d17d5730a37b,c933b69baf65c1120366,repeat,unsettled_finish,near_front,8.3,10.9,Holds the bar above the head in a split and steps forward as the bar descends.
+ed2337e3f3d36c2653f7,b34f4aabfe02cb538d37,repeat,unsettled_finish,near_front,10.3,13.8,Supports the bar overhead for several seconds but does not bring the feet together before the drop.
