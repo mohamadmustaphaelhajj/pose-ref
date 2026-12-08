@@ -50,17 +50,17 @@ def extract_tracks(cohorts, directories, weights, output):
     )
 
 
-def ranked(probabilities, visibility):
+def ranked(probabilities, visibility, center=0.5):
     return sorted(
         (index for index, visible in enumerate(visibility) if visible >= MIN_POSE_COVERAGE),
-        key=lambda index: (-abs(probabilities[index] - 0.5), index),
+        key=lambda index: (-abs(probabilities[index] - center), index),
     )
 
 
-def decisions(rows, probabilities, selected):
+def decisions(rows, probabilities, selected, center=0.5):
     decided = set(selected)
     return {
-        row["clip_id"]: LABELS[probabilities[i] >= 0.5] if i in decided else "needs_review"
+        row["clip_id"]: LABELS[probabilities[i] >= center] if i in decided else "needs_review"
         for i, row in enumerate(rows)
     }
 
