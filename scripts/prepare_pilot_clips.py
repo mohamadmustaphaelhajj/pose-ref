@@ -29,6 +29,10 @@ LONDON_WOMEN_75 = LONDON + quote(
     "London.2012.Weightlifting.Women.75kg.Final.720p.HDTV.MP2.0.x264-NTb (SD converted).mp4"
 )
 LONDON_REPLAYS = {LONDON_MEN_77, LONDON_MEN_94, LONDON_WOMEN_75}
+TOKYO_MEN_109 = (
+    "https://archive.org/download/olympiakisat-tokio-2021-miesten-painonnosto-109kg-a-ryhma/"
+    + quote("Olympiakisat Tokio 2021 Miesten Painonnosto 109kg A-ryhmä.mp4")
+)
 REPLAYS = {
     MEN: ("sha256", "7fad4d242427b11504615532b36646516104ce96d7b8b0f570b337740c50f35e"),
     WOMEN: ("sha1", "7b589c7a183a274727904867e26b0f2249333dd3"),
@@ -38,11 +42,13 @@ REPLAYS = {
     LONDON_MEN_77: ("sha1", "f0056210dd66d3c3592f94787f7370b79edfaa72"),
     LONDON_MEN_94: ("sha1", "21c0182bef5be243e29ed6ca6d0dab173712cd69"),
     LONDON_WOMEN_75: ("sha1", "d2ae507c2a1c44a56681d52036e1bcfdcc74dc44"),
+    TOKYO_MEN_109: ("sha1", "27732c5b2610b6cf538b4133a666891613543100"),
 }
 
 PARIS_MASK = "drawbox=x=iw*86/854:y=ih*429/480:w=iw*194/854:h=ih*30/480:color=black:t=fill"
 RIO_MASK = "drawbox=x=58:y=322:w=190:h=24:color=black:t=fill"
 LONDON_MASK = "drawbox=x=iw*78/480:y=ih*236/270:w=iw*154/480:h=ih*24/270:color=black:t=fill"
+TOKYO_MASK = "drawbox=x=iw*52/640:y=ih*430/480:w=iw*192/640:h=ih*39/480:color=black:t=fill"
 
 
 def read_split(path):
@@ -72,7 +78,7 @@ def check_replay(path, url):
 def cut(row, source, path):
     duration = Decimal(row["end_s"]) - Decimal(row["start_s"])
     url = row["replay_url"]
-    masks = {RIO_WOMEN: RIO_MASK, **dict.fromkeys(LONDON_REPLAYS, LONDON_MASK)}
+    masks = {RIO_WOMEN: RIO_MASK, TOKYO_MEN_109: TOKYO_MASK, **dict.fromkeys(LONDON_REPLAYS, LONDON_MASK)}
     mask = masks.get(url, PARIS_MASK)
     detail = "output duration differs from the manifest"
     for retry in range(1 if source is not None else 3):
@@ -160,6 +166,7 @@ def main():
     parser.add_argument("--london-men-77", type=Path)
     parser.add_argument("--london-men-94", type=Path)
     parser.add_argument("--london-women-75", type=Path)
+    parser.add_argument("--tokyo-men-109", type=Path)
     women = parser.add_mutually_exclusive_group()
     women.add_argument("--paris-women", type=Path)
     women.add_argument("--fetch-paris-women", action="store_true", help="Seek missing women's clips directly from the indexed replays")
@@ -176,6 +183,7 @@ def main():
         MEN: args.paris_men, WOMEN: args.paris_women, WOMEN_49: args.paris_women_49,
         WOMEN_81: args.paris_women_81, RIO_WOMEN: args.rio,
         LONDON_MEN_77: args.london_men_77, LONDON_MEN_94: args.london_men_94, LONDON_WOMEN_75: args.london_women_75,
+        TOKYO_MEN_109: args.tokyo_men_109,
     }
     try:
         prepare(
