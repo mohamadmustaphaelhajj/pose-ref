@@ -27,3 +27,5 @@ The [clean-and-jerk benchmark](docs/clean-jerk-evidence.md) compares joint, lift
 The [overhead-control benchmark](docs/overhead-control.md) tests a smaller model built from wrist height, time overhead, and projected arm extension.
 
 The [hard-case dataset](docs/clean-jerk-hard-cases.md) pairs official no lifts that reached overhead with comparable good lifts.
+
+The [dense jerk tracking benchmark](docs/dense-jerk-tracking.md) tests elbow and bar motion and evaluates the existing overhead model on a small reserved Tokyo session sample.
