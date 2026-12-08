@@ -69,7 +69,7 @@ class PoseCNN:
     learning_rate = 0.001
     batch_size = 8
 
-    def __init__(self, weights, *, require_in_frame=False):
+    def __init__(self, weights, *, require_in_frame=False, extra_channels=0):
         import mediapipe as mp
         from mediapipe.tasks.python import BaseOptions, vision
 
@@ -81,7 +81,7 @@ class PoseCNN:
             running_mode=vision.RunningMode.VIDEO,
         )
         self.classifier = nn.Sequential(
-            nn.Conv1d(3 * len(JOINTS), 32, kernel_size=5, padding=2),
+            nn.Conv1d(3 * len(JOINTS) + extra_channels, 32, kernel_size=5, padding=2),
             nn.GroupNorm(4, 32),
             nn.ReLU(),
             nn.MaxPool1d(2),
@@ -96,6 +96,11 @@ class PoseCNN:
 
     def features(self, path, duration):
         frames = decode(path, duration, count=48, width=320, height=180)
+        points = self.track(frames, duration)
+        features, valid = self.normalize(points, frames.shape[1:3])
+        return torch.from_numpy(features.reshape(len(frames), -1).T.copy()), float(valid.mean())
+
+    def track(self, frames, duration):
         points = np.zeros((len(frames), len(JOINTS), 3), dtype=np.float32)
         with self.landmarker.create_from_options(self.options) as tracker:
             for index, frame in enumerate(frames):
@@ -108,7 +113,10 @@ class PoseCNN:
                          landmarks[j].visibility)
                         for j in JOINTS
                     ]
+        return points
 
+    def normalize(self, points, frame_shape):
+        points = points.copy()
         # Normalize by hip center and torso length. Visibility marks missing joints.
         hips = points[:, [7, 8], :2].mean(axis=1)
         shoulders = points[:, [1, 2], :2].mean(axis=1)
@@ -116,12 +124,12 @@ class PoseCNN:
         valid = (points[:, [1, 2, 7, 8], 2] >= 0.5).all(axis=1) & (torso >= 5)
         if self.require_in_frame:
             anchors = points[:, [1, 2, 7, 8], :2]
-            valid &= ((anchors >= 0) & (anchors < [frames.shape[2], frames.shape[1]])).all(axis=(1, 2))
+            valid &= ((anchors >= 0) & (anchors < frame_shape[::-1])).all(axis=(1, 2))
         if valid.any():
             points[:, :, :2] = (points[:, :, :2] - hips[:, None, :]) / np.median(torso[valid])
             points[points[:, :, 2] < 0.5, :2] = 0
         points[~valid] = 0
-        return torch.from_numpy(points.reshape(len(frames), -1).T.copy()), float(valid.mean())
+        return points, valid
 
 
 def extract(model, rows, clips, split):

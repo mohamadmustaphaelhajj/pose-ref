@@ -19,3 +19,7 @@ The [dataset workflow](data/phase-2.md) covers the expanded Paris results, Olymp
 ## Phase 3 — Pilot models
 
 The [Paris-to-Rio pilot](docs/pilot-models.md) compares a fine-tuned video classifier and a custom temporal CNN over joint trajectories on the same frozen split.
+
+## Phase 4 — Clean-and-jerk evidence
+
+The [clean-and-jerk benchmark](docs/clean-jerk-evidence.md) compares joint, lift-phase, and barbell features at matched review coverage on Rio and London.
