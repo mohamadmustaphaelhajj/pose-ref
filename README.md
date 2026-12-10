@@ -29,3 +29,5 @@ The [overhead-control benchmark](docs/overhead-control.md) tests a smaller model
 The [hard-case dataset](docs/clean-jerk-hard-cases.md) pairs official no lifts that reached overhead with comparable good lifts.
 
 The [dense jerk tracking benchmark](docs/dense-jerk-tracking.md) tests elbow and bar motion and evaluates the existing overhead model on a small reserved Tokyo session sample.
+
+The [fresh hard-case evaluation](docs/fresh-hard-case-evaluation.md) records replay checks and scores audited case/control pairs with the fixed Rio cutoff.
