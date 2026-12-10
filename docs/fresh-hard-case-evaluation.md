@@ -6,14 +6,14 @@ This evaluation measures whether Pose-ref passes official clean-and-jerk no lift
 
 | Source | What the review established |
 | --- | --- |
-| [Santiago 2023 men's 89 kg replay listing](https://www.youtube.com/watch?v=o9K4-zZir7E) · [Official IWF results](https://iwf.sport/results/results-by-events/results-by-events-2018-2025/?event_id=590) | Indexed 41 official clean and jerks across 14 athletes, including 13 no lifts. None of the athlete IDs appear in the earlier benchmark. The YouTube host returned an access error, leaving video matches and visible finishes pending. |
+| [Santiago 2023 men's 89 kg replay listing](https://www.youtube.com/watch?v=o9K4-zZir7E) · [Official IWF results](https://iwf.sport/results/results-by-events/results-by-events-2018-2025/?event_id=590) | Indexed 41 official clean and jerks across 14 athletes, including 13 no lifts. None of the athlete IDs appear in the earlier benchmark. The uploaded MP4 shows the snatch session. It reaches the clean-and-jerk title card at about 1:39:25 and ends at 1:39:49 with 51 seconds on the clock and an empty platform. This copy yielded zero clean-and-jerk matches. The YouTube listing returned HTTP 403 from the evaluation environment. |
 | [2026 Asian Games men's 95 kg](https://sports.cctv.com/2026/09/28/VIDEhf1gFxNLH2BjaUUaPnIw260928.shtml) and [women's 77 kg](https://sports.cctv.com/2026/09/27/VIDErntmFJE55lX1JVxrEHHP260927.shtml) | CCTV lists full finals. Its player reported that playback was unavailable in the evaluation region. |
 | [2026 Chinese nationals men's 65 kg](https://sports.cctv.com/2026/04/21/VIDE5mpeXjk7IUZqpzcopTLE260421.shtml) | CCTV lists a full final and reported the same regional playback restriction. |
 | [German second-division final](https://sporteurope.tv/bvdg/esn-german-weightlifting-bundesliga-finale-2-liga) | The replay page returned HTTP 403. |
 | [2011 Worlds candidates](../data/2011-worlds-clean-jerk-candidates.csv) | The streams for the three official no-lift candidates returned HTTP 403. The low-resolution preview frames suggest losses of control. No completed-looking attempt was verified at replay quality. |
 | [Athens 2004 men's +105 kg](https://archive.org/details/olympiakisat-ateena-2004-miesten-painonnosto-105kg) | The failed lifts inspected in the playable edit show visible misses. The current IWF page also has placeholder attempt weights in this division. |
 
-This search yielded zero verified completed-looking no lifts from an unused meet. The Santiago index is ready to join against a local copy of the replay. A different sanctioned meet replay plus its official attempt sheet would also allow the audit to proceed. [Santiago attempt inventory](../data/santiago-2023-m89a-candidates.csv)
+This search yielded zero verified completed-looking no lifts from an unused meet. The Santiago index is ready to join against footage of the clean-and-jerk portion. A different sanctioned meet replay plus its official attempt sheet would also allow the audit to proceed. [Santiago attempt inventory](../data/santiago-2023-m89a-candidates.csv)
 
 ## Prepare the paired evaluation
 
